@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
-const { fork_create, simple_log } = createRequire(import.meta.url)(
+const { fork_create } = createRequire(import.meta.url)(
   join(import.meta.dirname, "../build/Release/nodejs-raw-unix-fork.node")
 );
 
@@ -15,8 +15,4 @@ export type ForkCreateResult = number;
  */
 export const forkCreate = (): ForkCreateResult => {
   return fork_create();
-};
-
-export const simpleLog = (msg: string): void => {
-  simple_log(msg);
 };

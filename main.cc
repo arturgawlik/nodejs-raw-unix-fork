@@ -16,19 +16,11 @@ Napi::Value fork_create(const CallbackInfo &info) {
   return res;
 }
 
-void simple_log(const CallbackInfo &info) {
-  const auto env = info.Env();
-  const auto msg = info[0].As<String>();
-  printf("%s\n", msg.Utf8Value().c_str());
-}
-
 } // namespace nodejs_raw_unix_fork
 
 Napi::Object Init(Napi::Env env, Napi::Object exports) {
   exports.Set("fork_create",
               Napi::Function::New(env, nodejs_raw_unix_fork::fork_create));
-  exports.Set("simple_log",
-              Napi::Function::New(env, nodejs_raw_unix_fork::simple_log));
   return exports;
 }
 
